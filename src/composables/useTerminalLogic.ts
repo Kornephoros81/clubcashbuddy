@@ -311,10 +311,12 @@ function createLogic() {
     if (forceSync && auth.token) {
       await syncQueue(auth.token);
     }
-    await refreshTerminalSnapshot();
-    if (selectedMember.value?.id) {
-      await loadBookings(selectedMember.value.id);
-    }
+    // Parallel, damit die Buchungsbestätigung nicht auf den Katalog wartet.
+    const memberId = selectedMember.value?.id;
+    await Promise.all([
+      memberId ? loadBookings(memberId) : null,
+      refreshTerminalSnapshot(),
+    ]);
     await refreshQueueCount();
   }
 

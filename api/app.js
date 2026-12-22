@@ -306,6 +306,19 @@ async function verifyDevice(req) {
   if (!token) return { ok: false, status: 401, error: "Missing bearer token" };
 
   const supabase = getServiceClient();
+  const { data: deviceRows, error: verifyError } = await supabase.rpc("app_verify_device_session", {
+    p_token: token,
+  });
+  if (!verifyError) {
+    const deviceId = Array.isArray(deviceRows) ? deviceRows[0]?.device_id : null;
+    if (!deviceId) return { ok: false, status: 403, error: "Unauthorized device" };
+    return { ok: true, deviceId };
+  }
+  if (verifyError.code !== "PGRST202") {
+    return { ok: false, status: 403, error: "Invalid device session" };
+  }
+
+  // DB noch ohne app_verify_device_session (Migration nicht angewendet): Fallback.
   const { data: sessionRows, error: sessionError } = await supabase.rpc("app_apply_session", {
     p_token: token,
   });

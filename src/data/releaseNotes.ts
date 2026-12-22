@@ -33,25 +33,24 @@ export const releaseNotesOverview = {
   title: "Was ist neu bei ClubCashBuddy?",
   description:
     "Die wichtigsten Neuerungen der vergangenen sieben Tage – verständlich zusammengefasst für Kassenbetrieb und Vereinsverwaltung.",
-  periodLabel: "21.–27. November 2026 · letzte 7 Tage",
-  lastUpdated: "Aktualisiert am 27. November 2026",
+  periodLabel: "16.–22. Dezember 2026 · letzte 7 Tage",
+  lastUpdated: "Aktualisiert am 22. Dezember 2026",
   highlights: [
     { value: "1", label: "dokumentierte Änderung" },
-    { value: "1", label: "neue Funktion" },
+    { value: "1", label: "Verbesserung" },
     { value: "1", label: "betroffener Themenbereich" },
   ],
   overviewTitle: "Diese Woche im Fokus",
   overviewDescription:
-    "Administratorinnen und Administratoren können Gäste anlegen, die nur den Einkaufspreis zahlen – ihre Buchungen bleiben umsatzneutral.",
+    "Buchungen werden am Terminal schneller bestätigt.",
   sections: [
     {
       theme: "bookings" as ReleaseNoteTheme,
-      title: "Gäste zum Einkaufspreis",
-      description: "Umsatzneutrale Gastbuchungen für besondere Anlässe.",
+      title: "Schnelleres Buchen",
+      description: "Weniger Wartezeit nach jeder Buchung am Terminal.",
       changes: [
-        "Beim Anlegen eines Gasts steht für angemeldete Administratorinnen und Administratoren die Option „Nur Einkaufspreis (umsatzneutral)“ bereit.",
-        "Solche Gäste zahlen für jedes Getränk den tatsächlichen Einkaufspreis (Wareneinsatz); die Buchungen zählen nicht zum Umsatz.",
-        "Die Abrechnung des Gasts erfolgt wie bisher und bleibt damit ebenfalls umsatzneutral.",
+        "Die Buchungen eines Mitglieds werden nach der Synchronisierung sofort aktualisiert, ohne auf Mitglieder- und Artikellisten zu warten.",
+        "Mitglieder- und Artikellisten werden nur noch neu geladen, wenn sich an ihnen wirklich etwas geändert hat.",
       ],
     },
   ] satisfies ReleaseNoteSection[],
@@ -67,6 +66,18 @@ function releaseEntry(
 }
 
 export const releaseNotesArchive: ReleaseNoteArchiveGroup[] = [
+  {
+    date: "2026-12-22",
+    dateLabel: "22. Dezember 2026",
+    entries: [
+      {
+        id: "terminal-booking-performance",
+        theme: "bookings",
+        type: "improved",
+        title: "Buchungen am Terminal werden schneller bestätigt; Listen werden nur noch bei echten Änderungen neu geladen.",
+      },
+    ],
+  },
   {
     date: "2026-11-27",
     dateLabel: "27. November 2026",
