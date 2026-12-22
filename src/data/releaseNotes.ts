@@ -36,13 +36,13 @@ export const releaseNotesOverview = {
   periodLabel: "16.–22. Dezember 2026 · letzte 7 Tage",
   lastUpdated: "Aktualisiert am 22. Dezember 2026",
   highlights: [
-    { value: "1", label: "dokumentierte Änderung" },
+    { value: "2", label: "dokumentierte Änderungen" },
     { value: "1", label: "Verbesserung" },
-    { value: "1", label: "betroffener Themenbereich" },
+    { value: "2", label: "betroffene Themenbereiche" },
   ],
   overviewTitle: "Diese Woche im Fokus",
   overviewDescription:
-    "Buchungen werden am Terminal schneller bestätigt.",
+    "Buchungen werden am Terminal schneller bestätigt, und die Datenbank ist besser gegen direkte Zugriffe geschützt.",
   sections: [
     {
       theme: "bookings" as ReleaseNoteTheme,
@@ -51,6 +51,14 @@ export const releaseNotesOverview = {
       changes: [
         "Die Buchungen eines Mitglieds werden nach der Synchronisierung sofort aktualisiert, ohne auf Mitglieder- und Artikellisten zu warten.",
         "Mitglieder- und Artikellisten werden nur noch neu geladen, wenn sich an ihnen wirklich etwas geändert hat.",
+      ],
+    },
+    {
+      theme: "quality" as ReleaseNoteTheme,
+      title: "Datenzugriff abgesichert",
+      description: "Für den Betrieb: Datenbank nur noch über die Anwendung erreichbar.",
+      changes: [
+        "Artikelkategorien und Datenbankfunktionen lassen sich nicht mehr ohne die Anwendung direkt aufrufen.",
       ],
     },
   ] satisfies ReleaseNoteSection[],
@@ -70,6 +78,12 @@ export const releaseNotesArchive: ReleaseNoteArchiveGroup[] = [
     date: "2026-12-22",
     dateLabel: "22. Dezember 2026",
     entries: [
+      {
+        id: "database-direct-access-lockdown",
+        theme: "quality",
+        type: "fixed",
+        title: "Direkte Datenbankzugriffe an der Anwendung vorbei sind jetzt gesperrt.",
+      },
       {
         id: "terminal-booking-performance",
         theme: "bookings",
